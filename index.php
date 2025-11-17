@@ -11,6 +11,7 @@ $mhs1->setNim("1234567"); // 7 digit - Sukses
 $mhs2->setNim("1234567"); // 3 digit - Gagal
 // Masukkan (include) kedua file kelas
 require_once 'User.php';
+require_once 'LoginInterface.php'; // Penting: Muat Interface
 require_once 'Admin.php';
 
 // 1. Instansiasi Objek User Biasa
@@ -59,6 +60,21 @@ $admin1 = new Admin("Ajeng Julia Maulanie");
             border-left: 5px solid #3498db;
             padding: 15px;
             border-radius: 6px;
+        }
+
+        .role-user {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .role-admin {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .action {
+            color: #16a085;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -129,104 +145,83 @@ $admin1 = new Admin("Ajeng Julia Maulanie");
         </p>
 
     </div>
-    <title>Modul 4: Inheritance (Pewarisan)</title>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f4f7f9;
-            margin: 0;
-            padding: 20px;
-        }
 
-        .container {
-            max-width: 700px;
-            margin: 20px auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-        }
+    <div class="container">
+        <h1>Modul 4: Inheritance (Pewarisan User dan Admin)</h1>
 
-        h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            color: #34495e;
-            margin-top: 30px;
-        }
-
-        .output {
-            background-color: #ecf0f1;
-            border-left: 5px solid #3498db;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 6px;
-        }
-
-        .role-user {
-            color: #27ae60;
-            font-weight: bold;
-        }
-
-        .role-admin {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-    </style>
-    </head>
-
-    <body>
-
-        <div class="container">
-            <h1>Modul 4: Inheritance (Pewarisan User dan Admin)</h1>
-
-            <h2>Pengguna Biasa (Kelas User)</h2>
-            <div class="output">
-                <p style="color: #27ae60; font-size: 1.1em;">
-                    <?php echo $user1->salam(); ?>
-                </p>
-                <p>
-                    Peran yang diwarisi:
-                    <span class="role-user">
-                        <?php echo $user1->getRole(); ?>
-                    </span>
-                </p>
-            </div>
-
-            <h2>Administrator (Kelas Admin)</h2>
-            <div class="output">
-                <!-- Output dari metode yang di-override -->
-                <p style="color: #e74c3c; font-size: 1.1em;">
-                    <?php echo $admin1->salam(); ?>
-                </p>
-
-
-                <!-- Metode khusus Admin -->
-                <p><?php echo $admin1->kelolaSistem(); ?></p>
-
-                <p>
-                    Peran yang diwarisi:
-                    <span class="role-admin">
-                        <?php echo $admin1->getRole(); ?>
-
-                    </span>
-                </p>
-            </div>
-
-            <p>
-                <em>
-                    (Perhatikan bahwa objek Admin memiliki metode <strong>salam()</strong> yang berbeda
-                    dan masih dapat menggunakan metode dasar <strong>getRole()</strong> dari kelas User.)
-                </em>
+        <h2>Pengguna Biasa (Kelas User)</h2>
+        <div class="output">
+            <p style="color: #27ae60; font-size: 1.1em;">
+                <?php echo $user1->salam(); ?>
             </p>
-
+            <p>
+                Peran yang diwarisi:
+                <span class="role-user">
+                    <?php echo $user1->getRole(); ?>
+                </span>
+            </p>
         </div>
 
+        <h2>Administrator (Kelas Admin)</h2>
+        <div class="output">
+            <!-- Output dari metode yang di-override -->
+            <p style="color: #e74c3c; font-size: 1.1em;">
+                <?php echo $admin1->salam(); ?>
+            </p>
 
-    </body>
+
+            <!-- Metode khusus Admin -->
+            <p><?php echo $admin1->kelolaSistem(); ?></p>
+
+            <p>
+                Peran yang diwarisi:
+                <span class="role-admin">
+                    <?php echo $admin1->getRole(); ?>
+
+                </span>
+            </p>
+        </div>
+
+        <p>
+            <em>
+                (Perhatikan bahwa objek Admin memiliki metode <strong>salam()</strong> yang berbeda
+                dan masih dapat menggunakan metode dasar <strong>getRole()</strong> dari kelas User.)
+            </em>
+        </p>
+
+    </div>
+
+    <div class="container">
+        <h1>Modul 5: Abstraction & Interface (Kontrak Perilaku)</h1>
+
+        <h2>Administrator (Kelas Admin)</h2>
+        <div class="output">
+            <!-- Panggilan metode yang diwarisi dan di-override -->
+            <p><?php echo $admin1->salam(); ?></p>
+
+            <!-- Panggilan metode dari Interface -->
+            <p class="action">Action 1: <?php echo $admin1->login(); ?></p>
+            <p class="action">Action 2: <?php echo $admin1->kelolaSistem(); ?></p>
+            <p class="action">Action 3: <?php echo $admin1->logout(); ?></p>
+        </div>
+
+        <h2>Pengguna Biasa (Kelas User)</h2>
+        <div class="output">
+            <p><?php echo $user1->salam(); ?></p>
+
+            <!-- PERHATIKAN: User TIDAK memiliki metode login() atau logout() -->
+            <p style="color: red;">
+                *Objek User tidak dapat memanggil login() karena tidak mengimplementasikan LoginInterface.
+            </p>
+        </div>
+
+        <p>
+            <em>(Kelas Admin kini memiliki semua metode dari User PLUS semua metode yang diwajibkan oleh LoginInterface.)</em>
+        </p>
+
+
+    </div>
+</body>
 
 
 </html>

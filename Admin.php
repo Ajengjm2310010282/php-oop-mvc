@@ -1,42 +1,51 @@
 <?php
 // Memastikan kelas induk User dimuat terlebih dahulu
 require_once 'User.php';
+require_once 'LoginInterface.php';
 
 /**
  * Kelas Anak (Child Class) Admin
  * Mewarisi semua properti dan metode dari kelas User.
  */
-class Admin extends User
+class Admin extends User implements LoginInterface
 {
     private $akses_level = 'full';
 
     /**
      * Konstruktor Admin.
-     * Role selalu dipaksa menjadi 'admin'.
      */
     public function __construct($nama)
     {
-        // Memanggil konstruktor kelas induk dengan role = 'admin'
-        parent::__construct($nama, "admin");
+        parent::__construct($nama);
+        $this->role = 'admin';
     }
 
-    /**
-     * Method Overriding:
-     * Menimpa metode salam() dari kelas User.
-     */
+    // ===========================================
+    // IMPLEMENTASI DARI LoginInterface
+    // ===========================================
+
+    public function login()
+    {
+        return "Admin **{$this->nama}** berhasil login ke sistem dengan hak akses penuh.";
+    }
+
+    public function logout()
+    {
+        return "Admin **{$this->nama}** berhasil logout dari sistem.";
+    }
+
+    // ===========================================
+    // METHOD OVERRIDING & KHUSUS ADMIN
+    // ===========================================
+
     public function salam()
     {
-        return "Halo, saya <strong>{$this->nama}</strong>, peran saya adalah <strong>admin</strong>. 
-        Sebagai admin, saya memiliki <strong>akses {$this->akses_level}</strong>.";
+        // Menggunakan parent::salam() untuk mendapatkan sapaan default dari Induk
+        $pesan_induk = parent::salam();
+        return $pesan_induk . " Sebagai admin, saya memiliki **akses {$this->akses_level}**.";
     }
-
-    /**
-     * Metode khusus milik Admin.
-     */
     public function kelolaSistem()
     {
         return "Admin {$this->nama} sedang mengelola data sistem.";
     }
 }
-
-?>
