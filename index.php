@@ -77,6 +77,27 @@ $mhs2 = new Mahasiswa("Siti Maulida Rahmah", "2310010429");
                 <strong>index.php</strong> untuk cara penggunaannya.)</em>
         </p>
     </div>
+    <div class="container">
+        <h1>Modul 2: Konstruktor, Destruktor, dan $this</h1>
+
+        <h2>Objek Pertama: <?php echo $mhs1->getNama(); ?></h2>
+        <div class="output">
+            <!-- 4. Memanggil Metode Objek -->
+            <?php $mhs1->sayHello(); ?>
+        </div>
+
+        <h2>Objek Kedua: <?php echo $mhs2->getNama(); ?></h2>
+        <div class="output">
+            <!-- Memanggil Metode Objek Kedua -->
+            <?php $mhs2->sayHello(); ?>
+        </div>
+
+        <p>
+            <em>(Output konstruktor ada di atas hasil sapaan. Output destruktor akan muncul
+                terakhir.)</em>
+        </p>
+
+    </div>
 </body>
 
 </html>
