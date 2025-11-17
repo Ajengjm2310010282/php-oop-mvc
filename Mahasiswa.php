@@ -4,26 +4,26 @@ class Mahasiswa
     private $nama;
     private $nim;
 
-    // Constructor
     public function __construct($nama, $nim)
     {
         $this->nama = $nama;
         $this->nim = $nim;
     }
 
-    public function setNama($nama)
+    public function setNim($nim)
     {
-        $this->nama = $nama;
+        // Validasi Sederhana: NIM harus memiliki panjang 7
+        if (strlen($nim) === 7) {
+            $this->nim = $nim;
+            return true;
+        } else {
+            echo "<span style='color: red;'>[ERROR ENKAPSULASI] NIM '{$nim}' tidak valid (Harus 7 digit). NIM tidak diubah.</span><br>";
+            return false;
+        }
     }
-
     public function getNama()
     {
         return $this->nama;
-    }
-
-    public function setNim($nim)
-    {
-        $this->nim = $nim;
     }
 
     public function getNim()
@@ -33,14 +33,12 @@ class Mahasiswa
 
     public function sayHello()
     {
-        echo "Halo, saya adalah Mahasiswa " . $this->nama . ".<br>";
-        echo "NIM saya adalah " . $this->nim . ". Selamat datang di dunia OOP!";
+        return "Halo, saya adalah Mahasiswa {$this->nama}.<br>" .
+            "NIM saya adalah {$this->nim}. Selamat datang di dunia OOP!";
     }
+
     public function __destruct()
-    /**
-     * Destruktor: Otomatis dipanggil saat objek dihapus dari memori atau skrip selesai.
-     */
     {
-        echo "--> Objek **{$this->nama}** telah dihancurkan (Destruktor berjalan).<br>";
+        echo "--> Objek *{$this->nama}* telah dihancurkan (Destruktor berjalan).<br>";
     }
 }
