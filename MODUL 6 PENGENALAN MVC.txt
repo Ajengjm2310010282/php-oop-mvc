@@ -1,0 +1,6 @@
+MODUL 6: PENGENALAN MVC
+
+
+Validasi AI :
+
+Ketika pengguna mengakses URL seperti situs.com/mahasiswa/index, browser akan mengirim request ke server dan permintaan tersebut pertama kali diterima oleh Front Controller (public/index.php). Front Controller kemudian meneruskan request ke Router (core/App.php) yang bertugas membaca dan memecah URL untuk menentukan controller dan method yang harus dijalankan. Jika controller yang diminta ditemukan, controller tersebut dipanggil; jika tidak, sistem mengarahkan ke controller error/404. Setelah controller dijalankan, controller menentukan apakah data diperlukan dari database atau tidak. Jika ya, controller memanggil Model untuk menjalankan query melalui PDO, kemudian Model mengembalikan data ke controller. Controller lalu mengirim data tersebut ke View. View bertugas menampilkan data dalam bentuk halaman HTML. Hasil akhir berupa HTML dikirim kembali melalui controller dan front controller hingga akhirnya tampil di browser pengguna. Jika controller tidak memerlukan data dari database, controller langsung menyiapkan data sederhana, mengirimkannya ke View, dan View menampilkannya kembali ke browser.
